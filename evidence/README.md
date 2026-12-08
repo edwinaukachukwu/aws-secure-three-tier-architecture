@@ -10,7 +10,7 @@ Security configurations demonstrated:
 - No public DNS address
 - IMDSv2 required
 
-![Private EC2 Instance](01-private-ec2-instance.png)
+![Private EC2 Instance](./01-private-ec2-instance.webp)
 
 
 ### Evidence 02: Application Load Balancer Target Health
@@ -23,8 +23,7 @@ Validation results:
 - Application connectivity over HTTP port 80
 - Successful load balancer health checks
 
-![ALB Target Health](02-alb-target-health.png)
-
+![ALB Target Health](./02-alb-target-health.webp)
 
 ### Evidence 03: Web Application Deployment
 
@@ -37,11 +36,7 @@ Validation results:
 
 The initial implementation used HTTP. HTTPS encryption using AWS Certificate Manager was identified as a future security enhancement.
 
-![Web Application Deployment](03-web-application-test.webp)
-
-
-
-
+![Web Application Deployment](./03-web-application-test.webp)
 
 
 
