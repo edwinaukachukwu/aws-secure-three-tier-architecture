@@ -292,3 +292,65 @@ Additional testing would be required for production
 deployment, including vulnerability scanning,
 security monitoring, resilience testing,
 and broader IAM permission analysis.
+
+
+## Lessons Learned
+
+Through the design, implementation, and validation of this architecture, I gained practical experience in:
+
+- Designing segmented AWS network architectures using public and private subnets.
+- Implementing defense-in-depth security controls across network, application, and database layers.
+- Enforcing least privilege through IAM roles, security groups, database permissions, and operating system privileges.
+- Establishing private administrative access using AWS Systems Manager and VPC interface endpoints.
+- Implementing secure credential storage and runtime retrieval using AWS Systems Manager Parameter Store.
+- Configuring encrypted database communications using TLS and certificate verification.
+- Deploying and managing a Python application on Amazon EC2.
+- Validating security controls through positive and negative testing.
+- Managing cloud infrastructure costs through resource monitoring and decommissioning.
+
+## Architecture Limitations
+
+This architecture was implemented as a hands-on cloud security laboratory rather than a production environment.
+
+The following limitations were identified:
+
+- A single EC2 application instance was deployed, creating a potential single point of failure.
+- A single RDS database instance was deployed without Multi-AZ failover.
+- Browser-to-ALB and ALB-to-EC2 communications used HTTP rather than HTTPS.
+- The Python application used a basic HTTP server rather than a production-grade application server.
+- Centralized security monitoring and automated compliance enforcement were outside the scope of this implementation.
+- Infrastructure was provisioned manually rather than through Infrastructure as Code.
+- Retained screenshots cover selected implementation milestones rather than every documented security test.
+- Some network labels in the architecture diagram are illustrative and were not verified against the deployed configuration.
+
+## Future Security Enhancements
+
+The following enhancements are recommended for a production-grade implementation:
+
+| Enhancement | AWS Service or Technology | Security Objective |
+|---|---|---|
+| HTTPS Encryption | AWS Certificate Manager | Protect client communications in transit |
+| Application High Availability | EC2 Auto Scaling | Improve application resilience |
+| Database High Availability | Amazon RDS Multi-AZ | Improve database availability and failover |
+| Web Application Protection | AWS WAF | Mitigate common web application attacks |
+| Centralized Audit Logging | AWS CloudTrail | Improve accountability and auditability |
+| Threat Detection | Amazon GuardDuty | Detect suspicious cloud activity |
+| Configuration Compliance | AWS Config | Monitor configuration compliance |
+| Security Posture Management | AWS Security Hub | Centralize security findings |
+| Automated Credential Rotation | AWS Secrets Manager | Reduce credential exposure |
+| Backup and Recovery | AWS Backup | Improve operational resilience |
+| Infrastructure Automation | Terraform | Enable consistent and repeatable deployments |
+| Production Application Server | Gunicorn or equivalent | Improve application reliability and scalability |
+
+## Project Conclusion
+
+This project demonstrates the practical implementation of a security-focused AWS three-tier architecture incorporating network segmentation, identity and access management, least privilege, secrets management, encrypted database connectivity, and private administrative access.
+
+The architecture was successfully deployed and validated through functional and security testing.
+
+This project bridges cloud security architecture, security engineering, and Governance, Risk, and Compliance (GRC) by translating security principles into technical configurations and validating their effectiveness.
+
+All deployed infrastructure was subsequently decommissioned to minimize ongoing AWS costs.
+
+
+[View Implementation and Security Validation Evidence](./evidence/README.md)
