@@ -29,6 +29,15 @@ application connectivity and security testing.
 
 The solution consists of three primary tiers:
 
+## Architecture Diagram
+
+The diagram below illustrates the implemented AWS three-tier architecture, including network segmentation, IAM least privilege, centralized secrets management, private service connectivity, and encrypted database communications.
+
+![Secure AWS Three-Tier Architecture](architecture/aws-three-tier-architecture.png)
+
+[View Editable Architecture Diagram](architecture/aws-three-tier-architecture.drawio)
+
+
 **Presentation Tier**
 - An internet-facing Application Load Balancer (ALB)
   receives incoming HTTP requests.
