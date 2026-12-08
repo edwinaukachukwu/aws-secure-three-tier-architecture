@@ -10,7 +10,7 @@ Security configurations demonstrated:
 - No public DNS address
 - IMDSv2 required
 
-![Private EC2 Instance](./01-private-ec2-instance.webp)
+evidence/01-Private-ec2-Instance.webp
 
 
 ### Evidence 02: Application Load Balancer Target Health
